@@ -1,0 +1,175 @@
+/* Design tokens — override these variables to theme the Button component */
+:root {
+  --rcl-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --rcl-radius: 0.5rem;
+  --rcl-transition: 160ms cubic-bezier(0.2, 0, 0, 1);
+
+  --rcl-primary-bg: #2563eb;
+  --rcl-primary-bg-hover: #1d4ed8;
+  --rcl-primary-bg-active: #1e40af;
+  --rcl-primary-fg: #ffffff;
+
+  --rcl-secondary-bg: #f1f5f9;
+  --rcl-secondary-bg-hover: #e2e8f0;
+  --rcl-secondary-bg-active: #cbd5e1;
+  --rcl-secondary-fg: #0f172a;
+
+  --rcl-outline-border: #cbd5e1;
+  --rcl-outline-border-hover: #2563eb;
+  --rcl-outline-fg: #1e293b;
+  --rcl-outline-fg-hover: #1d4ed8;
+  --rcl-outline-bg-hover: #eff6ff;
+  --rcl-outline-bg-active: #dbeafe;
+
+  --rcl-focus-ring: #3b82f6;
+}
+
+.rcl-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--rcl-font-family);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  border-radius: var(--rcl-radius);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--rcl-transition),
+    border-color var(--rcl-transition),
+    color var(--rcl-transition),
+    box-shadow var(--rcl-transition),
+    transform 100ms ease;
+}
+
+.rcl-btn:focus-visible {
+  outline: 2px solid var(--rcl-focus-ring);
+  outline-offset: 2px;
+}
+
+.rcl-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.rcl-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.rcl-btn--sm {
+  padding: 0.4375rem 0.875rem;
+  font-size: 0.8125rem;
+}
+
+.rcl-btn--md {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.rcl-btn--lg {
+  padding: 0.8125rem 1.625rem;
+  font-size: 1rem;
+}
+
+/* Variant: Primary */
+.rcl-btn--primary {
+  background-color: var(--rcl-primary-bg);
+  color: var(--rcl-primary-fg);
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+}
+
+.rcl-btn--primary:hover:not(:disabled) {
+  background-color: var(--rcl-primary-bg-hover);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+.rcl-btn--primary:active:not(:disabled) {
+  background-color: var(--rcl-primary-bg-active);
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Variant: Secondary */
+.rcl-btn--secondary {
+  background-color: var(--rcl-secondary-bg);
+  color: var(--rcl-secondary-fg);
+}
+
+.rcl-btn--secondary:hover:not(:disabled) {
+  background-color: var(--rcl-secondary-bg-hover);
+}
+
+.rcl-btn--secondary:active:not(:disabled) {
+  background-color: var(--rcl-secondary-bg-active);
+}
+
+/* Variant: Outline */
+.rcl-btn--outline {
+  background-color: transparent;
+  border-color: var(--rcl-outline-border);
+  color: var(--rcl-outline-fg);
+}
+
+.rcl-btn--outline:hover:not(:disabled) {
+  background-color: var(--rcl-outline-bg-hover);
+  border-color: var(--rcl-outline-border-hover);
+  color: var(--rcl-outline-fg-hover);
+}
+
+.rcl-btn--outline:active:not(:disabled) {
+  background-color: var(--rcl-outline-bg-active);
+  border-color: var(--rcl-outline-border-hover);
+}
+
+/* Full width */
+.rcl-btn--full-width {
+  width: 100%;
+}
+
+/* Icons & label */
+.rcl-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rcl-btn__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Loading spinner */
+.rcl-btn--loading {
+  cursor: progress;
+}
+
+.rcl-btn__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: rcl-spin 650ms linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes rcl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rcl-btn,
+  .rcl-btn__spinner {
+    transition: none;
+    animation-duration: 1.8s;
+  }
+}
